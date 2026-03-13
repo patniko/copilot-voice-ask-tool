@@ -1,0 +1,79 @@
+{
+  "name": "copilot-voice-ask",
+  "version": "1.0.0",
+  "description": "Voice call assistant for GitHub Copilot CLI - enables voice conversations between coding agents and users",
+  "main": "src/main/main.js",
+  "scripts": {
+    "dev": "electron .",
+    "dev:packaged": "npm run build:mac && open build/electron/mac-arm64/Copilot\\ Voice\\ Ask.app",
+    "test:call": "node test-call.js",
+    "build:mac": "electron-builder --mac --dir",
+    "build:installer": "electron-builder",
+    "build:installer:win": "electron-builder --win",
+    "build:installer:mac": "electron-builder --mac"
+  },
+  "build": {
+    "appId": "com.github.copilot-voice-ask",
+    "productName": "Copilot Voice Ask",
+    "directories": {
+      "output": "build/electron"
+    },
+    "files": [
+      "src/main/**/*",
+      "src/renderer/**/*",
+      "node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "assets",
+        "to": "assets"
+      },
+      {
+        "from": ".env",
+        "to": ".env"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/tray-icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.icns",
+      "category": "public.app-category.productivity",
+      "entitlements": "build-resources/entitlements.mac.plist",
+      "entitlementsInherit": "build-resources/entitlements.mac.plist",
+      "extendInfo": {
+        "LSUIElement": false,
+        "NSMicrophoneUsageDescription": "Copilot Voice Ask needs microphone access for voice calls with the coding agent."
+      }
+    }
+  },
+  "keywords": [
+    "copilot",
+    "voice",
+    "eleven-labs",
+    "electron",
+    "mcp"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8",
+    "electron-rebuild": "^3.2.9"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.6.0",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.0",
+    "uuid": "^11.0.0",
+    "ws": "^8.19.0"
+  }
+}
